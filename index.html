@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Luna Pet — учебный магазин товаров для животных.">
+    <meta property="og:title" content="Luna Pet">
+    <meta property="og:description" content="Каталог товаров для животных.">
+    <meta property="og:type" content="website">
+    <title>Luna Pet — товары для животных</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.min.css">
+    <script src="js/script.min.js" defer></script>
+</head>
+<body>
+    <header class="container header">
+        <h1>Luna Pet</h1>
+        <nav class="navigation" aria-label="Основное меню">
+            <a href="#catalog">Каталог</a>
+            <a href="#table">Таблица</a>
+            <a href="#cart">Корзина</a>
+            <a href="#about">Об авторе</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="catalog">
+            <h2>Товары для животных</h2>
+            <div class="filters">
+                <label for="search">Поиск
+                    <input id="search" type="search" placeholder="Название товара">
+                </label>
+                <label for="category">Категория
+                    <select id="category">
+                        <option value="all">Все категории</option>
+                        <option value="Аксессуары">Аксессуары</option>
+                        <option value="Игрушки">Игрушки</option>
+                        <option value="Уход и комфорт">Уход и комфорт</option>
+                    </select>
+                </label>
+            </div>
+            <div id="products" class="products"></div>
+            <p id="not-found" class="hidden">Товары не найдены.</p>
+        </section>
+
+        <section class="panel" id="table">
+            <h2>Таблица товаров</h2>
+            <div class="table-wrap">
+                <table class="goods-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Товар</th>
+                            <th scope="col">Категория</th>
+                            <th scope="col">Материал</th>
+                            <th scope="col">Цена</th>
+                            <th scope="col">Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                    <tfoot>
+                        <tr><td colspan="5">Всего товаров: 8</td></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel" id="cart">
+            <h2>Корзина (<span id="cart-count">0</span>)</h2>
+            <p id="cart-empty">Корзина пуста.</p>
+            <ul id="cart-list" class="cart-list"></ul>
+            <p class="total">Итого: <span id="cart-total">0</span> ₽</p>
+        </section>
+
+        <section class="panel" id="order">
+            <h2>Оформление заказа</h2>
+            <form id="order-form" class="order-form" novalidate>
+                <label for="customer-name">Имя
+                    <input id="customer-name" type="text" placeholder="Твоё имя" required>
+                </label>
+                <label for="email">Email
+                    <input id="email" type="email" placeholder="name@example.com" required>
+                </label>
+                <label for="house">Номер дома
+                    <input id="house" type="number" placeholder="Номер дома" min="1" max="999" required>
+                </label>
+                <label for="delivery">Время доставки
+                    <select id="delivery" required>
+                        <option value="">Выбери время</option>
+                        <option value="10-14">10:00–14:00</option>
+                        <option value="14-18">14:00–18:00</option>
+                        <option value="18-22">18:00–22:00</option>
+                    </select>
+                </label>
+                <label class="full" for="address">Улица и квартира (Москва)
+                    <textarea id="address" rows="3" placeholder="Улица, квартира" required></textarea>
+                </label>
+                <fieldset class="full payment">
+                    <legend>Оплата при получении</legend>
+                    <label for="cash"><input id="cash" type="radio" name="payment" value="Наличные" checked> Наличными</label>
+                    <label for="card"><input id="card" type="radio" name="payment" value="Карта"> Картой</label>
+                </fieldset>
+                <label class="full confirmation" for="confirm">
+                    <input id="confirm" type="checkbox" required>
+                    Подтверждаю правильность данных
+                </label>
+                <button class="full" id="order-btn" type="submit" disabled>Оформить заказ</button>
+                <p class="full message" id="message" role="status"></p>
+            </form>
+        </section>
+
+        <section class="panel about" id="about">
+            <img class="avatar" src="assets/images/avatar.webp" alt="Собака с бабочкой на морде"
+                width="160" height="160" loading="lazy">
+            <div>
+                <h2>Об авторе</h2>
+                <ul class="details">
+                    <li>Пяткова Виктория Юрьевна</li>
+                    <li>Группа: БПИ-24-РП-2</li>
+                    <li>Номер в списке: 28</li>
+                    <li>Город: Москва</li>
+                    <li>Увлечения: стрельба</li>
+                    <li>Любимые предметы: вёрстка, бэкенд</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container footer">
+        <p>Luna Pet — учебный проект</p>
+    </footer>
+</body>
+</html>
